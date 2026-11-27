@@ -243,5 +243,45 @@ def validation_rules() -> str:
     return json.dumps(rules, indent=2, ensure_ascii=False)
 
 
+@mcp.tool()
+def extract_document_text(
+    file_path: str,
+) -> dict:
+    """Extrae texto de un PDF local autorizado para revisión documental."""
+
+    from pathlib import Path
+    from mcp_server.pdf_extractor import extract_pdf_text
+
+    path = Path(file_path)
+
+    if not path.is_file():
+        return {
+            "success": False,
+            "error": "No se encontró el archivo.",
+            "requires_human_review": True,
+        }
+
+    try:
+        if path.stat().st_size > 5 * 1024 * 1024:
+            return {
+                "success": False,
+                "error": "El archivo supera el límite de 5 MB.",
+                "requires_human_review": True,
+            }
+
+        result = extract_pdf_text(
+            path.read_bytes(),
+            path.name,
+        )
+
+        return result
+
+    except OSError:
+        return {
+            "success": False,
+            "error": "No fue posible leer el archivo.",
+            "requires_human_review": True,
+        }
+
 if __name__ == "__main__":
     mcp.run(transport="stdio")
