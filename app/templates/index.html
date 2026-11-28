@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LoadProof AI helps independent freight brokerages review shipment documents before billing.">
+    <title>LoadProof AI | Smarter Pre-Billing Document Review</title>
+    <style>
+        :root {
+            font-family: Inter, Arial, sans-serif;
+            color: #172033;
+            background: #f5f7fb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #101c35;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            padding: 90px 8%;
+            background: linear-gradient(135deg, #101c35, #203e70);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            margin: 0 auto 20px;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            line-height: 1.12;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #dce6f7;
+            font-size: 1.15rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 8px;
+            background: #65d6ad;
+            color: #10223a;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 55px 22px;
+        }
+
+        section { margin-bottom: 65px; }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #596579;
+            max-width: 760px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #e2e7ef;
+            border-radius: 13px;
+        }
+
+        .card h3 { margin-top: 0; }
+
+        .price {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #173b69;
+        }
+
+        .price span {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #657187;
+        }
+
+        .note {
+            background: #eaf0f8;
+            border-radius: 10px;
+            padding: 18px;
+            color: #33445f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            background: #101c35;
+            color: #dce6f7;
+        }
+
+        footer a { color: #65d6ad; }
+
+        @media (max-width: 600px) {
+            .hero { padding: 65px 7%; }
+            header { padding: 18px 6%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">LoadProof AI</a>
+        <a href="/docs">API Documentation</a>
+    </header>
+
+    <section class="hero">
+        <h1>Review shipment documents before billing. With greater clarity.</h1>
+        <p>
+            LoadProof AI helps small independent freight brokerages identify
+            missing paperwork and shipment discrepancies before the billing process.
+        </p>
+        <a class="button" href="/docs">Explore the Demo API</a>
+    </section>
+
+    <main>
+        <section>
+            <h2>The problem</h2>
+            <p class="intro">
+                Operations teams often review Rate Confirmations, Bills of Lading,
+                Proofs of Delivery, Carrier Invoices, and Accessorial Receipts
+                manually. Repetitive checks can slow down pre-billing workflows.
+            </p>
+        </section>
+
+        <section>
+            <h2>How LoadProof AI helps</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>Document completeness</h3>
+                    <p>Identify required shipment documents that are missing.</p>
+                </article>
+                <article class="card">
+                    <h3>Data consistency</h3>
+                    <p>Compare shipment identifiers, dates, and amounts.</p>
+                </article>
+                <article class="card">
+                    <h3>Exception reports</h3>
+                    <p>Organize detected issues into structured reports for review.</p>
+                </article>
+                <article class="card">
+                    <h3>Human oversight</h3>
+                    <p>Keep people responsible for reviewing findings and billing decisions.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Simple proposed pricing</h2>
+            <p class="intro">
+                Prototype subscription plans for small freight brokerage teams.
+                No real payments are processed in this academic demo.
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Starter</h3>
+                    <div class="price">$79 <span>/ month</span></div>
+                    <p>Up to 100 shipments per month.</p>
+                    <p>Designed for smaller operations.</p>
+                </article>
+                <article class="card">
+                    <h3>Professional</h3>
+                    <div class="price">$149 <span>/ month</span></div>
+                    <p>Up to 300 shipments per month.</p>
+                    <p>Designed for growing operations.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Built for a focused workflow</h2>
+            <p class="intro">
+                LoadProof AI is an academic SaaS prototype built with Python,
+                FastAPI, SQLite, Groq, and the Model Context Protocol (MCP).
+                It includes document validation, PDF text extraction,
+                authenticated API endpoints, and automated tests.
+            </p>
+        </section>
+
+        <section class="note">
+            <strong>Prototype limitations:</strong>
+            Scanned PDF OCR, payment processing, and a complete production
+            frontend are not included. Extracted information and exception
+            reports require human verification. This prototype is not a
+            replacement for a transportation management system.
+        </section>
+    </main>
+
+    <footer>
+        <p>LoadProof AI · Academic SaaS Prototype · 2026</p>
+        <a href="/docs">Explore API Documentation</a>
+    </footer>
+</body>
+</html>
