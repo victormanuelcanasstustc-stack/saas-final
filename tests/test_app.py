@@ -10,6 +10,7 @@ import app.main as main
 def client(tmp_path, monkeypatch):
     database = tmp_path / "test_loadproof.db"
 
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.setenv("DATABASE_PATH", str(database))
     monkeypatch.setenv(
         "APP_SECRET_KEY",
